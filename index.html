@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crime Scene — The Last Clue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="case-file">
+    <header>
+      <div>
+        <p class="eyebrow">DIVISÃO DE HOMICÍDIOS · DOSSIÊ ATIVO</p>
+        <h1>CRIME SCENE <span>THE LAST CLUE</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="new-game" class="gold-button">Nova partida</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="board-panel">
+        <div class="board-heading">
+          <div>
+            <small>LOCALIZAÇÃO</small>
+            <strong id="turn-location">Corredor</strong>
+          </div>
+          <div class="turn-dice">
+            <div class="dice" id="dice-a">—</div>
+            <div class="dice" id="dice-b">—</div>
+            <div><small>MOVIMENTO</small><strong id="movement-left">—</strong></div>
+          </div>
+        </div>
+        <div id="board" class="board" aria-label="Tabuleiro da mansão"></div>
+      </section>
+
+      <aside>
+        <section class="case-card">
+          <div class="case-card-title">
+            <div>
+              <small>INVESTIGADOR EM CAMPO</small>
+              <h2 id="player-name">Jogador 1</h2>
+            </div>
+            <div id="turn-badge" class="turn-badge">TURNO 1</div>
+          </div>
+          <div class="actions">
+            <button id="roll" class="primary">Lançar dados</button>
+            <button id="end-turn" disabled>Encerrar turno</button>
+          </div>
+        </section>
+
+        <section class="case-card">
+          <h3>Caso ativo</h3>
+          <p class="hint" id="status">Lance os dados para começar a movimentação.</p>
+          <div class="clue-grid">
+            <label>Suspeito
+              <select id="suspect"></select>
+            </label>
+            <label>Arma
+              <select id="weapon"></select>
+            </label>
+            <label>Local
+              <select id="location"></select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="hypothesis" disabled>Apresentar palpite</button>
+            <button id="accuse" class="danger">Acusação final</button>
+          </div>
+        </section>
+
+        <section class="case-card">
+          <h3>Cartas do jogador</h3>
+          <p class="hint">Monte de eventos: <strong id="event-pile-count">20</strong> cartas</p>
+          <div id="hand-list" class="hand-list"></div>
+          <p class="hint" id="event-status">Entre em uma casa marcada com um evento para usá-lo.</p>
+        </section>
+
+        <section class="case-card notebook">
+          <h3>Caderno de investigação</h3>
+          <div class="notebook-tabs">
+            <button class="notebook-tab active" data-notebook="suspect">Suspeitos</button>
+            <button class="notebook-tab" data-notebook="weapon">Armas</button>
+            <button class="notebook-tab" data-notebook="location">Cenários</button>
+          </div>
+          <div id="notebook-list" class="notebook-list"></div>
+        </section>
+
+        <section class="case-card">
+          <h3>Registro de investigação</h3>
+          <div id="log" class="log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2>Confirmar acusação</h2>
+      <p id="accusation-summary"></p>
+      <div class="actions">
+        <button value="cancel">Cancelar</button>
+        <button id="confirm-accusation" value="confirm" class="danger">Confirmar acusação</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
